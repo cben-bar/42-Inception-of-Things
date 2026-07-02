@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-three-deployment
+  labels:
+    app.kubernetes.io/name: app-three
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: app-three
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: app-three
+    spec:
+      containers:
+      - name: app-three
+        image: nginx:latest
+        ports:
+          - containerPort: 80
+        volumeMounts:
+          - name: app-three-html
+            mountPath: /usr/share/nginx/html
+      volumes:
+        - name: app-three-html
+          hostPath:
+            path: /vagrant/confs/app3

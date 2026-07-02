@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-one-deployment
+  labels:
+    app.kubernetes.io/name: app-one
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: app-one
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: app-one
+    spec:
+      containers:
+      - name: app-one
+        image: nginx:latest
+        ports:
+          - containerPort: 80
+        volumeMounts:
+          - name: app-one-html
+            mountPath: /usr/share/nginx/html
+      volumes:
+        - name: app-one-html
+          hostPath:
+            path: /vagrant/confs/app1
